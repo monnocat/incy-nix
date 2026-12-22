@@ -1,5 +1,7 @@
 #!/bin/sh
 
+#! A wrapper script that applies some fixes.
+
 # Check that the helper exists and is executable.
 helper=/usr/lib/incy/incy-helper-linux.sh
 if [ ! -x "$helper" ]; then
