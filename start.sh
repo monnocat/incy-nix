@@ -1,7 +1,18 @@
 #!/bin/sh
 
-#! Copied from https://github.com/f1v3nt5/incy-nix
+# Check that the helper exists and is executable.
+helper=/usr/lib/incy/incy-helper-linux.sh
+if [ ! -x "$helper" ]; then
+    printf '%s\n' "[WARN] INCY: Linux helper is missing or not executable: $helper" >&2
+fi
 
+# Create a local link to the global desktop entry to prevent INCY from modifying it.
+mkdir -p "$HOME/.local/share/applications"
+ln -sfnT -- \
+    /run/current-system/sw/share/applications/incy.desktop \
+    "$HOME/.local/share/applications/incy.desktop"
+
+#* Copied from https://github.com/f1v3nt5/incy-nix
 # incy is a Kotlin/Compose Desktop app rendered through Skiko. On Wayland
 # compositors (niri, Hyprland, sway) it runs via XWayland, where the default
 # OpenGL redrawer mis-sizes its framebuffer when the WM resizes the window:
@@ -17,7 +28,9 @@
 # binary (via /proc/self/exe), so the shipped + system desktop entries point
 # at this wrapper PATH ($out/bin/incy). Launchers (vicinae) resolve the
 # desktop entry and run the wrapper, which carries the env into the JVM.
-
 export _JAVA_AWT_WM_NONREPARENTING=1
 export SKIKO_RENDER_API=SOFTWARE
-exec "$out/run/bin/incy" "\$@" # $out here is substituted for the real value
+
+#* $out here is substituted for the real value
+# shellcheck disable=SC2154
+exec "$out/portable/bin/incy" "\$@"

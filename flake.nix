@@ -1,15 +1,9 @@
 {
-  description = "INCY desktop proxy client";
+  outputs = { self, nixpkgs, ... }: {
+    packages.x86_64-linux.default = nixpkgs.legacyPackages.x86_64-linux.callPackage ./incy.nix { };
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    packages.aarch64-linux.default = nixpkgs.legacyPackages.aarch64-linux.callPackage ./incy.nix { };
 
-  outputs =
-    { nixpkgs, ... }:
-    let
-      system = "x86_64-linux";
-      pkgs = import nixpkgs { inherit system; };
-    in
-    {
-      packages.${system}.default = pkgs.callPackage ./incy.nix { };
-    };
+    nixosModules.default = import ./incy-module.nix;
+  };
 }
