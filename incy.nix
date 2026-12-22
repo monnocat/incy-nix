@@ -29,7 +29,7 @@
 
 let
   isX64 = !stdenv.hostPlatform.isAarch64;
-  arch = if isX64 then "arm64" else "x64";
+  arch = if isX64 then "x64" else "arm64";
 
   desktopItem = makeDesktopItem {
     name = "incy";
