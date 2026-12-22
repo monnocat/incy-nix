@@ -1,4 +1,4 @@
-# incy-nixos
+# incy-nix
 
 A Nix-aware wrapper for [INCY](https://github.com/INCY-DEV/incy-platforms)
 
