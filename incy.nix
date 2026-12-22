@@ -58,9 +58,9 @@ stdenv.mkDerivation rec {
     url = "https://github.com/INCY-DEV/incy-platforms/releases/download/desktop-v${version}/incy-linux-${arch}-portable.zip";
     hash =
       if isX64 then
-        "sha256-Jp8mE+o3tup+OjIFDEsSF2uW7EL5De2lfjDY2JTEoqI="
+        "sha256-Dvo9FSEay/9q4RQsCId+FVdXDkaqa56thLMN2SASc2U="
       else
-        "sha256-Dvo9FSEay/9q4RQsCId+FVdXDkaqa56thLMN2SASc2U=";
+        "sha256-Jp8mE+o3tup+OjIFDEsSF2uW7EL5De2lfjDY2JTEoqI=";
   };
 
   dontUnpack = true;
