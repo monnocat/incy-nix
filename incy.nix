@@ -5,6 +5,7 @@
   autoPatchelfHook,
   copyDesktopItems,
   fetchurl,
+  imagemagick,
   makeDesktopItem,
   unzip,
 
@@ -34,6 +35,7 @@ let
   desktopItem = makeDesktopItem {
     name = "incy";
     desktopName = "INCY";
+    icon = "incy";
     exec = "incy";
     terminal = false;
     categories = [ "Network" ];
@@ -69,6 +71,7 @@ stdenv.mkDerivation rec {
     stdenv.cc.cc
     autoPatchelfHook
     copyDesktopItems
+    imagemagick
     unzip
   ];
 
@@ -92,6 +95,14 @@ stdenv.mkDerivation rec {
     mv "incy/" "portable/"
     mkdir -p "$out/bin/"
     cp -r "portable/" "$out/"
+
+    # Install icons, resized with ImageMagick
+    for size in 48 64 128 256; do
+      install -D /dev/null "$out/share/icons/hicolor/''${size}x''${size}/apps/incy.png"
+      magick portable/lib/incy.png \
+        -filter Lanczos -resize "''${size}x''${size}" \
+        "$out/share/icons/hicolor/''${size}x''${size}/apps/incy.png"
+    done
 
     substitute ${./start.sh} "$out/bin/incy" \
       --replace-fail '$out' "$out"
